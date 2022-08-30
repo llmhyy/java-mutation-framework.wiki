@@ -1,1 +1,72 @@
-Various mutation operations have been implemented to create bugs in the code.
+## Supported mutations
+
+### Replacing math operators
+It mutates math operators as follows
+- `+` &harr; `-`
+- `*` &harr; `/`
+- `%` &rarr; `*`
+
+### Replacing variables with another of the same type
+After finding a variable usage to replace (e.g. `b` in `int a = b + c;`), it identifies its type, and finds all variable declarations that occurred before the chosen variable, that are of the same type.<br/>
+It randomly chooses a variable, and replaces the variable used in the statement.<br/>
+An example is shown below, where the `a` used in the if statement is replace with `b`:
+```
+int b = 0;
+int a = b;
+if (condition) {
+    int c = a;
+}
+```
+&darr;
+```
+int b = 0;
+int a = b;
+if (condition) {
+    int c = b;
+}
+```
+### Removal of all statements within curly braces
+It removes all statements found in curly brace blocks. For instance, method bodies, if statement bodies, loop bodies, etc.<br/>
+An example:
+```
+if (condition) {
+    int a = b;
+    b++;
+}
+```
+&darr;
+```
+if (condition) {
+}
+```
+However, this mutation can lead to compilation errors. Checks are done to prevent this. <br/>
+Below are cases where block removal is skipped.
+- Contains nested blocks (This is to simplify the logic for checking)
+- The block contains a return statement
+- Is a try block
+- Contains assignment but no declaration of that variable. For example,
+```
+int a;
+if (condition) {
+    a = 0;
+}
+```
+Clearing the block above would result in `a` not being declared.
+### Replacing loops with if statements
+It takes the loop condition, and creates an if statement with the loop condition. The loop body becomes the if statement's body. <br/>
+For loops has more steps. The entire if statement is wrapped in an "if true" block, as it can contain variable initialization, e.g. `int i = 0;`.
+```
+for (int i = 0; i < n; i++) {
+    <body>
+}
+```
+&darr;
+```
+if (true) {
+    int i = 0;
+    if (i < n) {
+        <body>
+    }
+}
+```
+### Setting condition in if statement to true
