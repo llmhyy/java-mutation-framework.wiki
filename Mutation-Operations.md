@@ -70,3 +70,22 @@ if (true) {
 }
 ```
 ### Setting condition in if statement to true
+An example:
+```
+if (a == b) {
+```
+&darr;
+```
+if (true) {
+```
+
+### Conditional negation
+It mutates conditional operators as follows
+- `<=` &harr; `>=`
+- `<` &harr; `>`
+- `==` &harr; `!=`
+
+### Conditional boundaries
+It mutates conditional operators as follows
+- `<=` &harr; `<`
+- `>=` &harr; `>`
