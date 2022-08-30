@@ -44,7 +44,7 @@ Below are cases where block removal is skipped.
 - Contains nested blocks (This is to simplify the logic for checking)
 - The block contains a return statement
 - Is a try block
-- Contains assignment but no declaration of that variable. For example,
+- Contains assignment but not the declaration of that variable. For example,
 ```
 int a;
 if (condition) {
@@ -89,3 +89,42 @@ It mutates conditional operators as follows
 It mutates conditional operators as follows
 - `<=` &harr; `<`
 - `>=` &harr; `>`
+
+### Replace return value with an argument of same type
+```
+public int foo(int a) {
+    return 0;
+}
+```
+&darr;
+```
+public int foo(int a) {
+    return a;
+}
+```
+This mutation can help in creating data dependencies between the user defined inputs and test case outputs, which helps in debugging experimentation.
+
+### Replace return value with default value
+It checks the method's return type, and replaces the return value with the type's default value.<br/>
+They are:
+- `byte`, `short`, `long`, `int` &rarr; `0`
+- `boolean` &rarr; `false`
+- `float`, `double` &rarr; `0.0`
+- `char` &rarr; `\u0000`
+
+If the return values are already the default, they will be replaced with the following.
+- `byte`, `short`, `long`, `int` &rarr; `1`
+- `boolean` &rarr; `true`
+- `float`, `double` &rarr; `1.0`
+- `char` &rarr; `\u0001`
+```
+public int foo(int a) {
+    return a;
+}
+```
+&darr;
+```
+public int foo(int a) {
+    return 0;
+}
+```
