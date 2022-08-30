@@ -129,3 +129,14 @@ public int foo(int a) {
     return 0;
 }
 ```
+
+### java.lang.Math mutation
+Replaces Math method invocations with another Math method with same arguments and return type.
+For example
+```
+int a = Math.pow(1,2);
+```
+&darr;
+```
+int a = Math.addExact(1,2);
+```
