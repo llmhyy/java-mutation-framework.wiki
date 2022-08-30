@@ -111,6 +111,7 @@ They are:
 - `boolean` &rarr; `false`
 - `float`, `double` &rarr; `0.0`
 - `char` &rarr; `\u0000`
+- Object or array &rarr; `null`
 
 If the return values are already the default, they will be replaced with the following.
 - `byte`, `short`, `long`, `int` &rarr; `1`
