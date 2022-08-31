@@ -134,9 +134,9 @@ public int foo(int a) {
 Replaces Math method invocations with another Math method with same arguments and return type.
 For example
 ```
-int a = Math.pow(1,2);
+double a = Math.pow(1,2);
 ```
 &darr;
 ```
-int a = Math.addExact(1,2);
+double a = Math.addExact(1,2);
 ```
