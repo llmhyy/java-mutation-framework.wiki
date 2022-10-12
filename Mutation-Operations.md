@@ -6,6 +6,8 @@ Some mutations are categorized as "strong" as it can break data dependencies, wh
 |[Replacing variables with another of the same type](#Replacing-variables-with-another-of-the-same-type)||
 |[Replacing loops with if statements](#Replacing-loops-with-if-statements)||
 |[Setting condition in if statement to true](#Setting-condition-in-if-statement-to-true)||
+|[Conditional negation](#Conditional-negation)||
+|[Conditional boundaries](#Conditional-boundaries)||
 |[java.lang.Math mutation](#javalangmath-mutation)||
 |[Replace return value with an argument of same type](#Replace-return-value-with-an-argument-of-same-type)||
 |[Removal of all statements within curly braces](#Removal-of-all-statements-within-curly-braces)|:white_check_mark:|
