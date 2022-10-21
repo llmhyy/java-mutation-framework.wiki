@@ -9,7 +9,7 @@ Some mutations are categorized as "strong" as it can break data dependencies, wh
 |[Conditional negation](#Conditional-negation)||
 |[Conditional boundaries](#Conditional-boundaries)||
 |[java.lang.Math mutation](#javalangmath-mutation)||
-|[Replace return value with an argument of same type](#Replace-return-value-with-an-argument-of-same-type)||
+|[Replace return value with an argument of same type](#Replace-return-value-with-an-argument-of-same-type)|:white_check_mark:|
 |[Removal of all statements within curly braces](#Removal-of-all-statements-within-curly-braces)|:white_check_mark:|
 |[Replace return value with default value](#Replace-return-value-with-default-value)|:white_check_mark:|
 ## Supported mutations
