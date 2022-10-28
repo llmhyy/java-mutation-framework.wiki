@@ -1,3 +1,4 @@
+# High-level Architecture
 <p align="center">
 <img src="https://user-images.githubusercontent.com/57175876/197587699-7181d990-24a8-4b49-9bee-a0d7ce9ff8be.png" alt="drawing" width="800"/>
 </p>
@@ -14,3 +15,11 @@ It contains a mutator, which is inherited by 3 different types of mutators that 
 The mutator will create mutation commands, which can be executed to mutate the project.
 
 All of them depend on a common set of utility classes. Such as trace collection, singleton for randomness, etc.
+
+# Mutation Architecture
+<p align="center">
+<img src="https://user-images.githubusercontent.com/57175876/198527221-58d1deac-528f-4e71-be28-f039f3a31209.png" alt="drawing" width="800"/>
+</p>
+
+The mutator depends on MutationASTNodeRetriever, which will go through the code coverage, and obtain all AST nodes that can be mutated. It is then passed to the MutationParser, which will take an AST node, and create a specific MutationCommand to mutate the node. Both the parser and AST node retriever are meant to be extended so specific usages the different types of mutators will require.
+
