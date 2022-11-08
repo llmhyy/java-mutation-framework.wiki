@@ -3,12 +3,12 @@ Some mutations are categorized as "strong" as it can break data dependencies, wh
 |Mutations|Strong|
 |-|-|
 |[Replacing math operators](#Replacing-math-operators)||
-|[Replacing variables with another of the same type](#Replacing-variables-with-another-of-the-same-type)|:white_check_mark:|
 |[Replacing loops with if statements](#Replacing-loops-with-if-statements)||
-|[Setting condition in if statement to true](#Setting-condition-in-if-statement-to-true)|:white_check_mark:|
 |[Conditional negation](#Conditional-negation)||
 |[Conditional boundaries](#Conditional-boundaries)||
 |[java.lang.Math mutation](#javalangmath-mutation)||
+|[Replacing variables with another of the same type](#Replacing-variables-with-another-of-the-same-type)|:white_check_mark:|
+|[Setting condition in if statement to true](#Setting-condition-in-if-statement-to-true)|:white_check_mark:|
 |[Replace return value with an argument of same type](#Replace-return-value-with-an-argument-of-same-type)|:white_check_mark:|
 |[Removal of all statements within curly braces](#Removal-of-all-statements-within-curly-braces)|:white_check_mark:|
 |[Replace return value with default value](#Replace-return-value-with-default-value)|:white_check_mark:|
